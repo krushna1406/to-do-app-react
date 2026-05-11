@@ -44,5 +44,3 @@ A simple React + Vite to-do app with Tailwind CSS styling and localStorage persi
 
 - `npm run dev` - start the Vite development server.
 - `npm run build` - create a production build.
-- `npm run preview` - preview the production build locally.
-- `npm run lint` - run ESLint on the codebase.
