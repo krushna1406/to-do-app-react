@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { TodoProvider } from './contexts/TodoContext'
 import TodoForm from './components/TodoForm'
+import TodoItem from './components/TodoItem'
 
 function App() {
 
@@ -15,7 +16,7 @@ function App() {
   }
 
   const updateTask = (id, task) => { 
-    setTodos((prevTodos) => prevTodos.map((todo) => todo.id === id ? task : prev ))
+    setTodos((prevTodos) => prevTodos.map((todo) => todo.id === id ? task : todo ))
   }
 
   const markComplete = (id) => {
@@ -43,7 +44,11 @@ function App() {
             <TodoForm/>
           </div>
           <div className="flex flex-wrap gap-y-3">
-            {/*Loop and Add TodoItem here */}
+            {todos.map((task) => (
+              <div key={task.id} className='w-full'>
+                <TodoItem task={task}/>
+              </div>
+            ))}
           </div>
         </div>
       </div>
